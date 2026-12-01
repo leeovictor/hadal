@@ -1,5 +1,7 @@
 # HADAL — a 34-second teaser (Three.js)
 
+**▶ Watch it live: https://leeovictor.github.io/hadal/**
+
 A small drone named Pip descends into a hadal trench, finds a whale fall, gets watched by things in the dark, follows a light it shouldn't, and only just gets away. It ends with a tiny, warm light.
 
 Everything is made from code: the models, the procedural PBR materials, the rigs, the animation, the lighting, the post-processing, the score and the sound effects. No external assets are used. The only dependency is `three`.
