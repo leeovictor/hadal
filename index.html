@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HADAL — teaser</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  body { font-family: "Cormorant Garamond", "Garamond", "Georgia", "Times New Roman", serif; color: #cfdde4; }
+  #stage { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: #000; }
+  canvas { display: block; width: 100%; height: 100%; }
+  .card { position: absolute; left: 0; right: 0; top: 50%; text-align: center; opacity: 0; pointer-events: none;
+          text-transform: uppercase; letter-spacing: 0.55em; text-indent: 0.55em; font-weight: 400;
+          font-size: calc(var(--ch, 400px) * 0.04); text-shadow: 0 0 18px rgba(120, 190, 220, 0.25); }
+  #title { font-size: calc(var(--ch, 400px) * 0.15); letter-spacing: 0.42em; text-indent: 0.42em; color: #e6eef2; font-weight: 300;
+           text-shadow: 0 0 40px rgba(140, 210, 255, 0.25); top: 46%; }
+  #tag { top: 62%; font-size: calc(var(--ch, 400px) * 0.032); letter-spacing: 0.45em; color: #8fa9b5; font-style: italic; text-transform: none; }
+  #c2 { top: 80%; }
+  #end { font-size: calc(var(--ch, 400px) * 0.035); color: #e8c9a0; text-shadow: 0 0 20px rgba(255, 170, 90, 0.3); top: 84%; }
+  #depth { position: absolute; left: 3.2%; bottom: 6%; font-family: "Consolas", "Menlo", monospace; white-space: pre;
+           font-size: calc(var(--ch, 400px) * 0.026); letter-spacing: 0.2em; color: #9fdcf0; opacity: 0; text-shadow: 0 0 8px rgba(100, 220, 255, 0.45); }
+  #start { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #000; z-index: 10; transition: opacity .6s; }
+  #start.hidden { opacity: 0; pointer-events: none; }
+  #start .t { font-size: 64px; letter-spacing: .45em; text-indent: .45em; font-weight: 300; color: #dfe9ee; }
+  #start .s { font-size: 14px; letter-spacing: .35em; color: #6f8a96; text-transform: uppercase; }
+  #play { font: inherit; font-size: 18px; letter-spacing: .3em; text-transform: uppercase; padding: 12px 34px; color: #dfe9ee; background: transparent;
+          border: 1px solid #3c5562; cursor: pointer; }
+  #play:disabled { color: #4b5e67; cursor: wait; }
+  #play:not(:disabled):hover { border-color: #9fdcf0; }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="c"></canvas>
+    <div class="card" id="c1">Seven miles down</div>
+    <div class="card" id="c2">Where no light has ever reached</div>
+    <div class="card" id="title">Hadal</div>
+    <div class="card" id="tag">every light down here is hungry</div>
+    <div class="card" id="end">Coming soon</div>
+    <div id="depth"></div>
+  </div>
+  <div id="start">
+    <div class="t">HADAL</div>
+    <button id="play" disabled>Composing score…</button>
+    <div class="s">headphones recommended · press F for fullscreen</div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
