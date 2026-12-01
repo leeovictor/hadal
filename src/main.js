@@ -3,7 +3,7 @@ import { createPip } from './pip.js';
 import { createAngler } from './angler.js';
 import { createWorld, VL } from './world.js';
 import { createPost } from './post.js';
-import { evaluate, shotAt, CARDS, DURATION } from './shots.js';
+import { evaluate, shotAt, CARDS, DURATION, SHOTS } from './shots.js';
 import { buildScore } from './audio.js';
 
 const ASPECT = 2.39;
@@ -252,18 +252,42 @@ function now() {
   const lat = audioCtx.outputLatency || audioCtx.baseLatency || 0;
   return audioCtx.currentTime - startAt - lat;
 }
+let warming = false;
 function loop() {
   requestAnimationFrame(loop);
+  if (warming) return;
   let t = now();
   if (playing && t >= DURATION) { playing = false; pausedT = DURATION; document.getElementById('start').classList.remove('hidden'); document.getElementById('play').textContent = 'Play again'; }
   t = Math.max(0, Math.min(DURATION, t));
   renderAt(t);
 }
 
+// Pre-render a few frames of every shot behind the start screen so every shader program
+// (each material x light/shadow configuration a shot uses), shadow map and GPU buffer is
+// compiled and uploaded before playback — no hitches at shot changes.
+async function warmup(btn) {
+  const gl = renderer.getContext();
+  const px = new Uint8Array(4);
+  const times = [];
+  for (const sh of SHOTS) for (const f of [0.02, 0.5, 0.98]) times.push(sh.t0 + (sh.t1 - sh.t0) * f);
+  for (let i = 0; i < times.length; i++) {
+    btn.textContent = `Preparing ${Math.round((i / times.length) * 100)}%`;
+    renderAt(Math.min(times[i], DURATION - 0.01));
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); // block until the GPU has really finished
+    await new Promise((r) => requestAnimationFrame(r));
+  }
+  renderAt(pausedT);
+}
+
 async function prepareAudio() {
   const btn = document.getElementById('play');
   try {
-    buffer = await buildScore();
+    const score = buildScore();           // offline audio renders on its own thread meanwhile
+    warming = true;
+    await warmup(btn);
+    warming = false;
+    btn.textContent = 'Composing score…';
+    buffer = await score;
     btn.disabled = false; btn.textContent = 'Play';
   } catch (e) {
     console.error(e); btn.disabled = false; btn.textContent = 'Play (no audio)';
